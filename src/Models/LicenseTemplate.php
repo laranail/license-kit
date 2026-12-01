@@ -40,7 +40,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
  */
 class LicenseTemplate extends Model
 {
-    use HasFactory, HasSlug, HasUlids;
+    // spatie/laravel-sluggable 6 adds its own resolveRouteBindingQuery() for self-healing URLs.
+    // This model does not turn those on, so sluggable's version only forwards to the parent;
+    // HasUlids' version keeps the ULID check the model had before sluggable 6.
+    use HasFactory, HasSlug, HasUlids {
+        HasUlids::resolveRouteBindingQuery insteadof HasSlug;
+    }
 
     protected $fillable = [
         'license_scope_id',

@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Eloquent\Model;
 use Simtabi\Laranail\Licence\Kit\Models\License;
 use Simtabi\Laranail\Licence\Kit\Models\LicenseScope;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Simtabi\Laranail\Licence\Kit\Models\LicenseTemplate;
 use Simtabi\Laranail\Licence\Kit\Services\TemplateService;
 
@@ -362,4 +364,15 @@ it('compares template tiers', function (): void {
     expect($pro->isSameTierAs($pro))->toBeTrue();
     expect($enterprise->isHigherTierThan($pro))->toBeTrue();
     expect($basic->isHigherTierThan($enterprise))->toBeFalse();
+});
+
+it('binds a template by ulid and rejects a value that is not one', function (): void {
+    // spatie/laravel-sluggable 6 and HasUlids both define resolveRouteBindingQuery(); the model
+    // keeps HasUlids' version, which refuses a malformed ULID before querying.
+    $template = LicenseTemplate::create(['name' => 'Bindable Plan']);
+
+    expect((new LicenseTemplate)->resolveRouteBinding($template->ulid, 'ulid')?->is($template))->toBeTrue();
+
+    expect(fn (): ?Model => (new LicenseTemplate)->resolveRouteBinding('not-a-ulid', 'ulid'))
+        ->toThrow(ModelNotFoundException::class);
 });

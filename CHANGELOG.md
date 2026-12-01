@@ -21,6 +21,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Requires `spatie/laravel-sluggable` `^6.0`** (was `^4.0`). Sluggable 6 adds its own
+  `resolveRouteBindingQuery()`, which collided with `HasUlids`' and stopped `LicenseTemplate` from
+  loading at all. The model now keeps `HasUlids`' version, so route binding behaves as before: a
+  malformed ULID is rejected before any query runs.
+
 - Test credentials are generated at run time with `TestCredentials` instead of being written into
   the tests, and `tests/Architecture/NoLiteralCredentialsTest.php` fails the suite on any literal
   credential left behind, so secret scanning has nothing to report. A second test there keeps
