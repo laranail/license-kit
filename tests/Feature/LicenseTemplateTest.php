@@ -2,8 +2,10 @@
 
 declare(strict_types=1);
 
+use Illuminate\Database\Eloquent\Model;
 use Simtabi\Laranail\Licence\Kit\Models\License;
 use Simtabi\Laranail\Licence\Kit\Models\LicenseScope;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Simtabi\Laranail\Licence\Kit\Models\LicenseTemplate;
 use Simtabi\Laranail\Licence\Kit\Services\TemplateService;
 
@@ -371,6 +373,6 @@ it('binds a template by ulid and rejects a value that is not one', function (): 
 
     expect((new LicenseTemplate)->resolveRouteBinding($template->ulid, 'ulid')?->is($template))->toBeTrue();
 
-    expect(fn () => (new LicenseTemplate)->resolveRouteBinding('not-a-ulid', 'ulid'))
-        ->toThrow(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+    expect(fn (): ?Model => (new LicenseTemplate)->resolveRouteBinding('not-a-ulid', 'ulid'))
+        ->toThrow(ModelNotFoundException::class);
 });
