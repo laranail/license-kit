@@ -366,6 +366,18 @@ it('compares template tiers', function (): void {
     expect($basic->isHigherTierThan($enterprise))->toBeFalse();
 });
 
+it('keeps self-healing URLs off, which is what makes the trait choice safe', function (): void {
+    // The model resolves the sluggable/HasUlids collision with
+    // `HasUlids::resolveRouteBindingQuery insteadof HasSlug`, and that is only the right choice
+    // while this model does not use sluggable's self-healing URLs: sluggable's version of the
+    // method is what rebuilds a stale slug, so turning the feature on while the trait choice
+    // stands would disable it SILENTLY -- no error, just URLs that never heal.
+    //
+    // A comment said so and nothing enforced it. This does. If `selfHealingUrls` is ever wanted
+    // here, the `insteadof` has to be revisited in the same change rather than discovered later.
+    expect(LicenseTemplate::make()->getSlugOptions()->selfHealingUrls)->toBeFalse();
+});
+
 it('binds a template by ulid and rejects a value that is not one', function (): void {
     // spatie/laravel-sluggable 6 and HasUlids both define resolveRouteBindingQuery(); the model
     // keeps HasUlids' version, which refuses a malformed ULID before querying.

@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **The sluggable trait choice now has its precondition under a test.** `LicenseTemplate` resolves
+  the collision between `spatie/laravel-sluggable` 6 and `HasUlids` with
+  `HasUlids::resolveRouteBindingQuery insteadof HasSlug`, which is the right choice only while the
+  model does not use sluggable's self-healing URLs — sluggable's version of that method is what
+  rebuilds a stale slug, so enabling the feature while the trait choice stands would disable it
+  **silently**: no error, just URLs that never heal. A comment said the model does not use them and
+  nothing enforced it. A test now asserts `getSlugOptions()->selfHealingUrls` is false, proven red
+  by adding `->selfHealing()` to the model, so the `insteadof` has to be revisited in the same
+  change rather than discovered later.
+
 - **`keys.issue-signing --kid=` issued a signing key with an empty key id.** The default was applied
   with `??`, which substitutes for `null` only; an option supplied without a value arrives as `''`
   and passed straight through. The empty string was then persisted as the key's `kid`, used when
