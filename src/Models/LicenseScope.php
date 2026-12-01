@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Simtabi\Laranail\Licence\Kit\Models;
 
 use Override;
+use Carbon\CarbonInterface;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Illuminate\Support\Carbon;
@@ -236,7 +237,7 @@ class LicenseScope extends Model
                     'scope_name' => $this->name,
                 ],
             ),
-        ], fn ($value): bool => $value !== null);
+        ], fn (int|CarbonInterface|array|null $value): bool => $value !== null);
     }
 
     /**
