@@ -363,3 +363,14 @@ it('compares template tiers', function (): void {
     expect($enterprise->isHigherTierThan($pro))->toBeTrue();
     expect($basic->isHigherTierThan($enterprise))->toBeFalse();
 });
+
+it('binds a template by ulid and rejects a value that is not one', function (): void {
+    // spatie/laravel-sluggable 6 and HasUlids both define resolveRouteBindingQuery(); the model
+    // keeps HasUlids' version, which refuses a malformed ULID before querying.
+    $template = LicenseTemplate::create(['name' => 'Bindable Plan']);
+
+    expect((new LicenseTemplate)->resolveRouteBinding($template->ulid, 'ulid')?->is($template))->toBeTrue();
+
+    expect(fn () => (new LicenseTemplate)->resolveRouteBinding('not-a-ulid', 'ulid'))
+        ->toThrow(Illuminate\Database\Eloquent\ModelNotFoundException::class);
+});
