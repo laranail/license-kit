@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`paragonie/paseto` moves from `^3.5` to `^4.0`.** Version 4 requires the PHP `gmp` extension, so installing
+  this package now needs `ext-gmp` as well as `ext-sodium`. The CI jobs that set up PHP name `gmp`, and the
+  installation page lists it as required. `PasetoTokenService` and its 309-test suite needed no code change.
+
 ### Fixed
 
 - **The sluggable trait choice now has its precondition under a test.** `LicenseTemplate` resolves
