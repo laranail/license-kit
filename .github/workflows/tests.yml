@@ -112,7 +112,7 @@ jobs:
         uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, pdo_mysql, mysql, bcmath, intl, sodium
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, pdo_mysql, mysql, bcmath, intl, sodium, gmp
           coverage: none
 
       - name: Resolve composer cache directory

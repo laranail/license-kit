@@ -11,7 +11,8 @@ How to install `laranail/license-kit`: requirements, package installation, migra
   - OpenSSL (for cryptographic operations)
   - Sodium (for PASETO tokens)
   - JSON
-  - BCMath or GMP (recommended for better performance)
+  - GMP (required by `paragonie/paseto` 4)
+  - BCMath (recommended for better performance)
 
 ## Installation steps
 
