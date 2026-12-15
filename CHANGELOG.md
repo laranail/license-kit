@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-15
+
 ### Changed -- `laravel/framework` floor raised to 13.46
 
 - `laravel/framework` now requires `^13.46`. Releases from 13.0.0 to 13.45.x are named by security
@@ -95,4 +97,5 @@ All three are removed no earlier than the next minor after 0.1.
 
 Initial public release.
 
-[Unreleased]: https://github.com/laranail/license-kit/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/laranail/license-kit/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/laranail/license-kit/compare/v0.1.0...v0.2.0
