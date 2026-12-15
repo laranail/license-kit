@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The README sent vulnerability reports to `opensource@simtabi.com`, the community inbox. It now names
+  `security@simtabi.com`, the dedicated disclosure address.
 - **The sluggable trait choice now has its precondition under a test.** `LicenseTemplate` resolves
   the collision between `spatie/laravel-sluggable` 6 and `HasUlids` with
   `HasUlids::resolveRouteBindingQuery insteadof HasSlug`, which is the right choice only while the
